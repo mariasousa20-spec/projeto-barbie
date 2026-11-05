@@ -1,0 +1,285 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barbie - 20 Profissões 💗</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Trebuchet MS', sans-serif;
+    background: linear-gradient(135deg, #ffb6d9, #ff69b4, #ffc0e0);
+    color: #9e145a;
+}
+
+header {
+    text-align: center;
+    padding: 45px 15px;
+    background: linear-gradient(135deg, #ff1493, #ff69b4);
+    color: white;
+    border-bottom: 6px solid white;
+}
+
+header h1 {
+    font-size: 38px;
+    text-shadow: 3px 3px #d40075;
+}
+
+header p {
+    margin-top: 12px;
+    font-size: 18px;
+}
+
+.destaque {
+    text-align: center;
+    padding: 30px 15px;
+    font-size: 20px;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    padding: 25px;
+    max-width: 1250px;
+    margin: auto;
+}
+
+.card {
+    background: #fff5fa;
+    border: 3px solid white;
+    border-radius: 22px;
+    overflow: hidden;
+    text-align: center;
+    box-shadow: 0 6px 15px #d6338460;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px #ad1457;
+}
+
+.card img {
+    width: 100%;
+    height: 210px;
+    object-fit: contain;
+    background: #ffe1ef;
+}
+
+.card h2 {
+    font-size: 21px;
+    padding: 12px 8px;
+    color: #e60073;
+}
+
+.card p {
+    padding: 0 15px 20px;
+    font-size: 14px;
+    color: #8c3861;
+}
+
+.numero {
+    background: #ff69b4;
+    color: white;
+    display: inline-block;
+    border-radius: 20px;
+    padding: 5px 14px;
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+footer {
+    text-align: center;
+    padding: 35px;
+    background: #ff1493;
+    color: white;
+    font-size: 18px;
+    margin-top: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>💗 Barbie: Você Pode Ser Tudo! 💗</h1>
+    <p>Conheça 20 profissões incríveis do mundo Barbie!</p>
+</header>
+
+<div class="destaque">
+    ✨ Sonhe grande, seja corajosa e escolha seu futuro! ✨
+    <br><br>
+    💕 20 profissões para inspirar você!
+</div>
+
+<div class="container" id="profissoes"></div>
+
+<footer>
+    🎀 Barbie: Acredite nos seus sonhos! 🎀
+    <br><br>
+    Você pode ser tudo o que quiser! 💖
+</footer>
+
+<script>
+
+const profissoes = [
+
+[
+"Astronauta",
+"Explora o espaço e descobre novos planetas.",
+"https://loremflickr.com/500/350/astronaut"
+],
+
+[
+"Médica",
+"Cuida da saúde e salva vidas.",
+"https://www.anneclairebaby.com/cdn/shop/files/71whTfulBkL._AC_SL1500.jpg?v=1749097122&width=416"
+],
+
+[
+"Professora",
+"Ensina e transforma o futuro.",
+"https://loremflickr.com/500/350/female,teacher"
+],
+
+[
+"Veterinária",
+"Cuida dos animais com muito carinho.",
+"https://loremflickr.com/500/350/veterinarian"
+],
+
+[
+"Cientista",
+"Faz pesquisas e grandes descobertas.",
+"https://loremflickr.com/500/350/female,scientist"
+],
+
+[
+"Chef de cozinha",
+"Cria receitas deliciosas.",
+"https://loremflickr.com/500/350/female,chef"
+],
+
+[
+"Bailarina",
+"Encanta o mundo através da dança.",
+"https://loremflickr.com/500/350/ballerina"
+],
+
+[
+"Pilota",
+"Viaja pelos céus comandando aviões.",
+"https://loremflickr.com/500/350/female,pilot"
+],
+
+[
+"Policial",
+"Protege as pessoas e mantém a segurança.",
+"https://loremflickr.com/500/350/female,police"
+],
+
+[
+"Bombeira",
+"Ajuda pessoas e enfrenta desafios.",
+"https://loremflickr.com/500/350/female,firefighter"
+],
+
+[
+"Engenheira",
+"Cria projetos e constrói o futuro.",
+"https://loremflickr.com/500/350/female,engineer"
+],
+
+[
+"Advogada",
+"Defende direitos e busca justiça.",
+"https://loremflickr.com/500/350/female,lawyer"
+],
+
+[
+"Cantora",
+"Encanta o público através da música.",
+"https://loremflickr.com/500/350/female,singer"
+],
+
+[
+"Atriz",
+"Dá vida a personagens e histórias.",
+"https://loremflickr.com/500/350/female,actress"
+],
+
+[
+"Jogadora de futebol",
+"Mostra talento e determinação nos campos.",
+"https://loremflickr.com/500/350/womens,soccer"
+],
+
+[
+"Arquiteta",
+"Projeta casas, prédios e espaços incríveis.",
+"https://loremflickr.com/500/350/female,architect"
+],
+
+[
+"Fotógrafa",
+"Registra momentos especiais.",
+"https://loremflickr.com/500/350/female,photographer"
+],
+
+[
+"Designer de moda",
+"Cria roupas e tendências.",
+"https://loremflickr.com/500/350/fashion,designer"
+],
+
+[
+"Presidenta",
+"Lidera e toma decisões importantes.",
+"https://loremflickr.com/500/350/female,president"
+],
+
+[
+"Programadora",
+"Desenvolve tecnologias e cria soluções digitais.",
+"https://loremflickr.com/500/350/female,programmer"
+]
+
+];
+
+const container = document.getElementById("profissoes");
+
+profissoes.forEach((profissao, index) => {
+
+    const card = document.createElement("div");
+    card.className = "card";
+
+    card.innerHTML = `
+        <img src="${profissao[2]}"
+             alt="Barbie ${profissao[0]}"
+             loading="lazy">
+
+        <span class="numero">
+            Profissão ${index + 1}
+        </span>
+
+        <h2>${profissao[0]}</h2>
+
+        <p>${profissao[1]}</p>
+    `;
+
+    container.appendChild(card);
+
+});
+
+</script>
+
+</body>
+</html>
