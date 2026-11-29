@@ -1,285 +1,608 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Barbie - 20 Profissões 💗</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Barbie Profissões</title>
+  <style>
+  
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Trebuchet MS", Arial, sans-serif; background: #ffe4f1; color: #5a0f36; }
 
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+    header { background: #e0218a; color: #fff; text-align: center; padding: 28px 16px; border-bottom: 8px solid #a8105f; }
+    h1 { font-size: 2.6rem; }
+    #busca { margin-top: 16px; width: 100%; max-width: 420px; padding: 12px 20px; border: 0; border-radius: 30px; font-size: 1rem; }
 
-body {
-    font-family: 'Trebuchet MS', sans-serif;
-    background: linear-gradient(135deg, #ffb6d9, #ff69b4, #ffc0e0);
-    color: #9e145a;
-}
+  
+    main { max-width: 1100px; margin: 0 auto; padding: 20px 16px 40px; }
 
-header {
-    text-align: center;
-    padding: 45px 15px;
-    background: linear-gradient(135deg, #ff1493, #ff69b4);
-    color: white;
-    border-bottom: 6px solid white;
-}
+   
+    #filtros { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 20px; }
+    #filtros button { font: inherit; padding: 8px 16px; border: 2px solid #e0218a; border-radius: 20px; background: #fff; color: #a8105f; cursor: pointer; }
+    #filtros button[aria-pressed="true"] { background: #e0218a; color: #fff; }
 
-header h1 {
-    font-size: 38px;
-    text-shadow: 3px 3px #d40075;
-}
+  
+    #lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 18px; }
+    .card { font: inherit; color: inherit; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px; background: #fff; border: 3px solid #ffb6da; border-radius: 20px; cursor: pointer; transition: transform .2s, border-color .2s; }
+    .card:hover, .card:focus-visible { transform: translateY(-5px); border-color: #e0218a; }
+    .numero { align-self: flex-end; font-size: .85rem; font-weight: bold; color: #b04a7d; }
+    .card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; }
+    .nome { font-size: 1.15rem; font-weight: bold; }
+    .area { font-size: .8rem; background: #ffe4f1; padding: 4px 12px; border-radius: 12px; }
 
-header p {
-    margin-top: 12px;
-    font-size: 18px;
-}
+    
+    #vazio { text-align: center; margin-top: 30px; }
 
-.destaque {
-    text-align: center;
-    padding: 30px 15px;
-    font-size: 20px;
-}
+   
+    #contagem { text-align: center; padding: 16px; font-size: .95rem; color: #a8105f; }
 
-.container {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 25px;
-    padding: 25px;
-    max-width: 1250px;
-    margin: auto;
-}
+   
+    @media (max-width: 520px) {
+      #lista { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .card { padding: 8px; }
+      .nome { font-size: .95rem; }
+    }
 
-.card {
-    background: #fff5fa;
-    border: 3px solid white;
-    border-radius: 22px;
-    overflow: hidden;
-    text-align: center;
-    box-shadow: 0 6px 15px #d6338460;
-    transition: 0.3s;
-}
+    
+    #modal { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; }
+    #modal[hidden] { display: none; }
+    .modal-overlay { position: absolute; inset: 0; background: rgba(90, 15, 54, .55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
 
-.card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 12px 25px #ad1457;
-}
+    .modal-overlay { display: flex; align-items: center; justify-content: center; }
 
-.card img {
-    width: 100%;
-    height: 210px;
-    object-fit: contain;
-    background: #ffe1ef;
-}
+   
+    .modal-painel {
+      position: relative; z-index: 1;
+      background: #fff; border: 3px solid #ffb6da; border-radius: 24px;
+      box-shadow: 0 12px 48px rgba(90, 15, 54, .3);
+      max-width: 560px; width: 92%; max-height: 90vh; overflow-y: auto;
+      padding: 24px 20px 20px; display: flex; flex-direction: column; gap: 12px;
+      animation: modalEntrar .35s ease both;
+    }
+    @keyframes modalEntrar {
+      from { opacity: 0; transform: scale(.92) translateY(20px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
 
-.card h2 {
-    font-size: 21px;
-    padding: 12px 8px;
-    color: #e60073;
-}
+    
+    .modal-fechar {
+      position: absolute; top: 12px; right: 14px;
+      background: none; border: 0; font-size: 1.4rem; cursor: pointer;
+      color: #a8105f; line-height: 1; padding: 4px 8px; border-radius: 8px;
+    }
+    .modal-fechar:hover { background: #ffe4f1; }
 
-.card p {
-    padding: 0 15px 20px;
-    font-size: 14px;
-    color: #8c3861;
-}
+    
+    .modal-imagem { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; }
 
-.numero {
-    background: #ff69b4;
-    color: white;
-    display: inline-block;
-    border-radius: 20px;
-    padding: 5px 14px;
-    margin-top: 12px;
-    font-weight: bold;
-}
+    
+    .modal-numero { align-self: flex-end; }
+    .modal-painel h2 { font-size: 1.5rem; color: #5a0f36; }
+    .modal-area { font-size: .8rem; background: #ffe4f1; padding: 4px 12px; border-radius: 12px; align-self: flex-start; }
+    .modal-painel h3 { font-size: 1rem; color: #a8105f; margin-top: 4px; }
+    .modal-descricao { line-height: 1.6; font-size: .95rem; }
+    .modal-curiosidades { padding-left: 20px; font-size: .9rem; line-height: 1.6; }
+    .modal-curiosidades li { margin-bottom: 4px; }
+    
+    .modal-curiosidades li::marker { color: #e0218a; }
 
-footer {
-    text-align: center;
-    padding: 35px;
-    background: #ff1493;
-    color: white;
-    font-size: 18px;
-    margin-top: 30px;
-}
-</style>
+    
+    .modal-navegacao {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; margin-top: 8px; padding-top: 12px; border-top: 2px solid #ffe4f1;
+    }
+    .modal-btn {
+      font: inherit; padding: 8px 14px; border: 2px solid #e0218a;
+      border-radius: 20px; background: #fff; color: #a8105f; cursor: pointer;
+    }
+    .modal-btn:hover { background: #e0218a; color: #fff; }
+    .modal-posicao { font-size: .85rem; color: #b04a7d; font-weight: bold; }
+
+    
+    @media (max-width: 520px) {
+      .modal-painel { max-height: 90vh; width: 95%; padding: 16px 14px 14px; }
+      .modal-painel h2 { font-size: 1.2rem; }
+    }
+  </style>
 </head>
-
 <body>
 
-<header>
-    <h1>💗 Barbie: Você Pode Ser Tudo! 💗</h1>
-    <p>Conheça 20 profissões incríveis do mundo Barbie!</p>
-</header>
+  
+  <header>
+    <h1>Barbie Profissões</h1>
+    <input id="busca" type="search" placeholder="Buscar profissão..." aria-label="Buscar profissão">
+  </header>
 
-<div class="destaque">
-    ✨ Sonhe grande, seja corajosa e escolha seu futuro! ✨
-    <br><br>
-    💕 20 profissões para inspirar você!
-</div>
+ 
+  <main>
+    <div id="filtros" role="group" aria-label="Filtrar por área"></div>
+    <div id="lista" role="list"></div>
+    <div id="vazio" hidden>Nenhuma profissão encontrada.</div>
+    <footer id="contagem"></footer>
+  </main>
 
-<div class="container" id="profissoes"></div>
+  
+  <div id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo" hidden>
+    <div class="modal-overlay">
+      <div class="modal-painel">
+        <button class="modal-fechar" aria-label="Fechar detalhes">✕</button>
+        <img class="modal-imagem" alt="">
+        <span class="numero modal-numero" id="modal-numero"></span>
+        <h2 id="modal-titulo"></h2>
+        <span class="area modal-area"></span>
+        <h3>O que ela faz</h3>
+        <p class="modal-descricao"></p>
+        <h3>Curiosidades</h3>
+        <ul class="modal-curiosidades"></ul>
+        <div class="modal-navegacao">
+          <button class="modal-btn" id="btn-anterior">← Anterior</button>
+          <span class="modal-posicao" id="modal-posicao"></span>
+          <button class="modal-btn" id="btn-proxima">Próxima →</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
-<footer>
-    🎀 Barbie: Acredite nos seus sonhos! 🎀
-    <br><br>
-    Você pode ser tudo o que quiser! 💖
-</footer>
+  <script>
+    
+    const profissoes = [
+      {
+        nome: "Médica", area: "Saúde", imagem: "imagens/medica.jpg",
+        descricao: "A médica cuida da saúde das pessoas, diagnosticando doenças e receitando tratamentos para ajudar todos a se sentirem bem.",
+        curiosidades: [
+          "Estudou muitos anos na faculdade de medicina para aprender tudo sobre o corpo humano.",
+          "Pode atender em hospitais, clínicas ou até fazer visitas a domicílio."
+        ]
+      },
+      {
+        nome: "Professora", area: "Educação", imagem: "imagens/professora.jpg",
+        descricao: "A professora transforma o conhecimento em aventura, ensinando crianças e jovens a ler, calcular e descobrir o mundo ao seu redor.",
+        curiosidades: [
+          "Prepara aulas criativas para tornar o aprendizado muito divertido.",
+          "Todo grande profissional já teve uma professora que acreditou nele."
+        ]
+      },
+      {
+        nome: "Engenheira Civil", area: "Tecnologia", imagem: "imagens/engenheira-civil.jpg",
+        descricao: "A engenheira civil desenha e supervisiona a construção de prédios, pontes e estradas que fazem as cidades funcionarem.",
+        curiosidades: [
+          "Ajuda a criar cidades mais seguras e bonitas para toda a comunidade.",
+          "Precisa entender matemática, física e arte para equilibrar forma e função."
+        ]
+      },
+      {
+        nome: "Astronauta", area: "Ciência", imagem: "imagens/astronauta.jpg",
+        descricao: "A astronauta viaja pelo espaço, explorando estrelas e planetas para desvendar os mistérios do universo.",
+        curiosidades: [
+          "Treina por anos para viver em gravidade zero e caminhar no espaço.",
+          "É a pessoa que pode olhar para a Terra de cima e se apaixonar ainda mais pelo nosso planeta."
+        ]
+      },
+      {
+        nome: "Artista", area: "Arte", imagem: "imagens/artista.jpg",
+        descricao: "A artista usa cores, formas e ideias para criar obras que tocam o coração e expressam sentimentos de maneira única.",
+        curiosidades: [
+          "Pode pintar, esculpir, desenhar ou trabalhar com diversas técnicas diferentes.",
+          "Sua imaginação não tem limites — cada obra conta uma história."
+        ]
+      },
+      {
+        nome: "Jornalista", area: "Comunicação", imagem: "imagens/jornalista.jpg",
+        descricao: "A jornalista conta as notícias do dia a dia, investigando fatos para informar a sociedade com verdade e responsabilidade.",
+        curiosidades: [
+          "Viaja para diferentes lugares para contar histórias que precisam ser ouvidas.",
+          "Ajuda as pessoas a entenderem o que está acontecendo no mundo."
+        ]
+      },
+      {
+        nome: "Policial", area: "Serviços", imagem: "imagens/policial.jpg",
+        descricao: "O policial protege as pessoas e mantém a segurança das comunidades, trabalhando para que todos vivam em paz.",
+        curiosidades: [
+          "Treina todos os dias para estar preparado para ajudar quem precisa.",
+          "É uma das profissões mais importantes para a convivência na sociedade."
+        ]
+      },
+      {
+        nome: "Jogadora de Futebol", area: "Esporte", imagem: "imagens/jogadora.jpg",
+        descricao: "A jogadora de futebol corre, dribla e chuta com dedicação, mostrando que o esporte é para todas as meninas e mulheres.",
+        curiosidades: [
+          "Treina horas por dia para aperfeiçoar seus passes e jogadas.",
+          "Inspira milhões de garotas ao redor do mundo a seguirem seus sonhos esportivos."
+        ]
+      },
+      {
+        nome: "Veterinária", area: "Saúde", imagem: "imagens/veterinaria.jpg",
+        descricao: "A veterinária cuida da saúde dos animais, tratando doenças e garantindo que os bichinhos tenham uma vida feliz.",
+        curiosidades: [
+          "Estudou muito para entender a saúde de diferentes espécies animais.",
+          "Pode atender desde gatinhos até elefantes em grandes reservas naturais."
+        ]
+      },
+      {
+        nome: "Advogada", area: "Direito", imagem: "imagens/advogada.jpg",
+        descricao: "A advogada defende os direitos das pessoas, ajudando a garantir justiça e equilíbrio em questões legais.",
+        curiosidades: [
+          "Usa palavras e leis como ferramentas para resolver conflitos.",
+          "Precisa conhecer profundamente as leis para proteger os interesses dos seus clientes."
+        ]
+      },
+      {
+        nome: "Cientista", area: "Ciência", imagem: "imagens/cientista.jpg",
+        descricao: "A cientista faz descobertas incríveis sobre o mundo, realizando pesquisas e experimentos para expandir o conhecimento humano.",
+        curiosidades: [
+          "Gosta de fazer perguntas e buscar respostas sobre como as coisas funcionam.",
+          "Muitas descobertas científicas melhoram a vida de milhões de pessoas."
+        ]
+      },
+      {
+        nome: "Arquiteta", area: "Arte", imagem: "imagens/arquiteta.jpg",
+        descricao: "A arquiteta projeta casas, edifícios e espaços belos e funcionais, transformando ideias em lugares onde as pessoas vivem e trabalham.",
+        curiosidades: [
+          "Pensa em cada detalhe, da fachada à planta interna, para criar ambientes especiais.",
+          "Une criatividade artística e conhecimento técnico em cada projeto."
+        ]
+      },
+      {
+        nome: "Bióloga Marinha", area: "Ciência", imagem: "imagens/biologa-marinha.jpg",
+        descricao: "A bióloga marinha estuda os animais e plantas que vivem no oceano, ajudando a proteger os ecossistemas aquáticos.",
+        curiosidades: [
+          "Pode mergulhar no fundo do mar para observar de perto as criaturas marinhas.",
+          "Trabalha para preservar os oceanos e garantir que a vida marinha continue prosperando."
+        ]
+      },
+      {
+        nome: "Psicóloga", area: "Saúde", imagem: "imagens/psicologa.jpg",
+        descricao: "A psicóloga ajuda as pessoas a entender e cuidar das suas emoções, oferecendo apoio e orientação para uma vida mais equilibrada.",
+        curiosidades: [
+          "Ouve com atenção e acolhe as histórias de cada pessoa que procura ajuda.",
+          "Usa conversa e técnicas especiais para ajudar as pessoas a se sentirem melhor."
+        ]
+      },
+      {
+        nome: "Chef de Cozinha", area: "Gastronomia", imagem: "imagens/chef.jpg",
+        descricao: "O chef de cozinha cria receitas deliciosas e inovadoras, transformando ingredientes simples em verdadeiras obras de arte comestíveis.",
+        curiosidades: [
+          "Dedica anos a aperfeiçoar técnicas de culinária de diferentes culturas.",
+          "Um bom chef transforma cada prato numa experiência que alegra os sentidos."
+        ]
+      },
+      {
+        nome: "Estilista", area: "Arte", imagem: "imagens/estilista.jpg",
+        descricao: "A estilista cria roupas e acessórios que expressam personalidade, ajudando as pessoas a se sentirem confiantes e bonitas.",
+        curiosidades: [
+          "Transforma tecidos, cores e formas em moda que contagia o mundo.",
+          "Inspira as pessoas a se expressarem através do que vestem."
+        ]
+      },
+      {
+        nome: "Dentista", area: "Saúde", imagem: "imagens/dentista.jpg",
+        descricao: "A dentista cuida dos dentes e da boca das pessoas, garantindo sorrisos saudáveis e bonitos para toda a vida.",
+        curiosidades: [
+          "Ensina as pessoas a escovar os dentes da maneira correta para manter a saúde bucal.",
+          "Usa tecnologia moderna para corrigir e melhorar o sorriso dos pacientes."
+        ]
+      },
+      {
+        nome: "Programadora", area: "Tecnologia", imagem: "imagens/programadora.jpg",
+        descricao: "A programadora cria códigos e programas que fazem computadores, aplicativos e sites funcionarem, mudando a forma como o mundo se conecta.",
+        curiosidades: [
+          "Cada linha de código é como uma peça de um quebra-cabeça que ganha vida.",
+          "Pode criar jogos, aplicativos e até sistemas que ajudam a resolver problemas reais."
+        ]
+      },
+      {
+        nome: "Fotógrafa", area: "Arte", imagem: "imagens/fotografa.jpg",
+        descricao: "A fotógrafa captura momentos especiais com sua câmera, congelando memórias e contando histórias através de imagens.",
+        curiosidades: [
+          "Uma boa fotógrafa enxerga a beleza nos detalhes mais simples do dia a dia.",
+          "Suas fotos podem contar histórias sem precisar de nenhuma palavra."
+        ]
+      },
+      {
+        nome: "Pilota de Avião", area: "Serviços", imagem: "imagens/pilota.jpg",
+        descricao: "A pilota de avião comanda grandes aeronaves, levando passageiros com segurança para diferentes lugares do mundo.",
+        curiosidades: [
+          "Treina durante anos para aprender a pilotar e navegar pelos céus.",
+          "Pode visitar cidades e países diferentes em uma única viagem de trabalho."
+        ]
+      }
+    ];
 
-<script>
+   
+    
+    const emojiPorArea = {
+      "Saúde": "🩺", "Educação": "📚", "Tecnologia": "💻",
+      "Ciência": "🚀", "Arte": "🎨", "Comunicação": "📣",
+      "Serviços": "✈️", "Esporte": "⚽", "Direito": "⚖️",
+      "Gastronomia": "🍳"
+    };
 
-const profissoes = [
+    
 
-[
-"Astronauta",
-"Explora o espaço e descobre novos planetas.",
-"https://loremflickr.com/500/350/astronaut"
-],
+    // Remove acentos e converte para minúsculas para busca sem acentos
+    function removerAcentos(texto) {
+      return texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    }
 
-[
-"Médica",
-"Cuida da saúde e salva vidas.",
-"https://www.anneclairebaby.com/cdn/shop/files/71whTfulBkL._AC_SL1500.jpg?v=1749097122&width=416"
-],
+    
+    function gerarPlaceholder(area) {
+      const emoji = emojiPorArea[area] || "💼";
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#e0218a"/>
+          <stop offset="100%" stop-color="#ffb6da"/>
+        </linearGradient></defs>
+        <rect width="400" height="300" fill="url(#g)"/>
+        <text x="200" y="170" font-size="90" text-anchor="middle" dominant-baseline="central">${emoji}</text>
+      </svg>`;
+      return "data:image/svg+xml," + encodeURIComponent(svg);
+    }
 
-[
-"Professora",
-"Ensina e transforma o futuro.",
-"https://loremflickr.com/500/350/female,teacher"
-],
+   
+    const listaEl = document.getElementById("lista");
+    const filtrosEl = document.getElementById("filtros");
+    const buscaEl = document.getElementById("busca");
+    const vazioEl = document.getElementById("vazio");
+    const contagemEl = document.getElementById("contagem");
+    const modalEl = document.getElementById("modal");
 
-[
-"Veterinária",
-"Cuida dos animais com muito carinho.",
-"https://loremflickr.com/500/350/veterinarian"
-],
+    
+    let areaAtiva = "Todas";
+    let termoBusca = "";
+    let cardAberto = null; // referência ao card que abriu o modal
+    let indiceAtual = -1;  // índice da profissão sendo visualizada no modal
 
-[
-"Cientista",
-"Faz pesquisas e grandes descobertas.",
-"https://loremflickr.com/500/350/female,scientist"
-],
+    
+    function profissoesFiltradas() {
+      const termo = removerAcentos(termoBusca);
+      return profissoes.filter(function(p) {
+        var matchArea = areaAtiva === "Todas" || p.area === areaAtiva;
+        var matchBusca = !termo || removerAcentos(p.nome).includes(termo);
+        return matchArea && matchBusca;
+      });
+    }
 
-[
-"Chef de cozinha",
-"Cria receitas deliciosas.",
-"https://loremflickr.com/500/350/female,chef"
-],
+    function renderizarCards() {
+      var filtradas = profissoesFiltradas();
+      listaEl.innerHTML = "";
 
-[
-"Bailarina",
-"Encanta o mundo através da dança.",
-"https://loremflickr.com/500/350/ballerina"
-],
+      if (filtradas.length === 0) {
+        vazioEl.hidden = false;
+      } else {
+        vazioEl.hidden = true;
+        filtradas.forEach(function(p, i) {
+          var indiceReal = profissoes.indexOf(p);
+          var card = document.createElement("button");
+          card.className = "card";
+          card.setAttribute("type", "button");
+          card.setAttribute("aria-label", "Ver detalhes de " + p.nome);
 
-[
-"Pilota",
-"Viaja pelos céus comandando aviões.",
-"https://loremflickr.com/500/350/female,pilot"
-],
+          
+          var numero = document.createElement("span");
+          numero.className = "numero";
+          numero.textContent = "#" + String(indiceReal + 1).padStart(3, "0");
 
-[
-"Policial",
-"Protege as pessoas e mantém a segurança.",
-"https://loremflickr.com/500/350/female,police"
-],
+         
+          var img = document.createElement("img");
+          img.src = p.imagem;
+          img.alt = p.nome;
+          img.loading = "lazy";
+          img.onerror = function() {
+            this.onerror = null;
+            this.src = gerarPlaceholder(p.area);
+          };
 
-[
-"Bombeira",
-"Ajuda pessoas e enfrenta desafios.",
-"https://loremflickr.com/500/350/female,firefighter"
-],
+     
+          var nome = document.createElement("span");
+          nome.className = "nome";
+          nome.textContent = p.nome;
 
-[
-"Engenheira",
-"Cria projetos e constrói o futuro.",
-"https://loremflickr.com/500/350/female,engineer"
-],
+          
+          var area = document.createElement("span");
+          area.className = "area";
+          area.textContent = p.area;
 
-[
-"Advogada",
-"Defende direitos e busca justiça.",
-"https://loremflickr.com/500/350/female,lawyer"
-],
+          card.append(numero, img, nome, area);
+          
+          card.addEventListener("click", function() {
+            abrirDetalhes(p, indiceReal, card);
+          });
 
-[
-"Cantora",
-"Encanta o público através da música.",
-"https://loremflickr.com/500/350/female,singer"
-],
+          listaEl.appendChild(card);
+        });
+      }
 
-[
-"Atriz",
-"Dá vida a personagens e histórias.",
-"https://loremflickr.com/500/350/female,actress"
-],
+      
+      contagemEl.textContent = filtradas.length + (filtradas.length === 1 ? " profissão" : " profissões") + " para conhecer";
+    }
 
-[
-"Jogadora de futebol",
-"Mostra talento e determinação nos campos.",
-"https://loremflickr.com/500/350/womens,soccer"
-],
+    
+    function renderizarFiltros() {
+     
+      var areasSet = new Set();
+      profissoes.forEach(function(p) { areasSet.add(p.area); });
+      var areas = ["Todas"].concat(Array.from(areasSet));
 
-[
-"Arquiteta",
-"Projeta casas, prédios e espaços incríveis.",
-"https://loremflickr.com/500/350/female,architect"
-],
+      filtrosEl.innerHTML = "";
+      areas.forEach(function(area) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = area;
+        btn.setAttribute("aria-pressed", area === areaAtiva ? "true" : "false");
+        btn.addEventListener("click", function() {
+          areaAtiva = area;
+          renderizarFiltros();
+          renderizarCards();
+        });
+        filtrosEl.appendChild(btn);
+      });
+    }
 
-[
-"Fotógrafa",
-"Registra momentos especiais.",
-"https://loremflickr.com/500/350/female,photographer"
-],
+   
 
-[
-"Designer de moda",
-"Cria roupas e tendências.",
-"https://loremflickr.com/500/350/fashion,designer"
-],
+    
+    function atualizarModal(indice) {
+      var p = profissoes[indice];
+      indiceAtual = indice;
 
-[
-"Presidenta",
-"Lidera e toma decisões importantes.",
-"https://loremflickr.com/500/350/female,president"
-],
+      var img = modalEl.querySelector(".modal-imagem");
+      img.src = p.imagem;
+      img.alt = p.nome;
+      img.onerror = function() {
+        this.onerror = null;
+        this.src = gerarPlaceholder(p.area);
+      };
 
-[
-"Programadora",
-"Desenvolve tecnologias e cria soluções digitais.",
-"https://loremflickr.com/500/350/female,programmer"
-]
+      document.getElementById("modal-numero").textContent = "#" + String(indice + 1).padStart(3, "0");
+      document.getElementById("modal-titulo").textContent = p.nome;
+      modalEl.querySelector(".modal-area").textContent = p.area;
+      modalEl.querySelector(".modal-descricao").textContent = p.descricao;
 
-];
+      var ul = modalEl.querySelector(".modal-curiosidades");
+      ul.innerHTML = "";
+      p.curiosidades.forEach(function(fato) {
+        var li = document.createElement("li");
+        li.textContent = fato;
+        ul.appendChild(li);
+      });
 
-const container = document.getElementById("profissoes");
+      document.getElementById("modal-posicao").textContent = (indice + 1) + " de " + profissoes.length;
+    }
 
-profissoes.forEach((profissao, index) => {
+    function abrirDetalhes(profissao, indice, cardElement) {
+      cardAberto = cardElement;
+      atualizarModal(indice);
+      modalEl.hidden = false;
+      document.body.style.overflow = "hidden";
+      
+      modalEl.querySelector(".modal-fechar").focus();
+    }
 
-    const card = document.createElement("div");
-    card.className = "card";
+    
+    function fecharModal() {
+      modalEl.hidden = true;
+      document.body.style.overflow = "";
+      if (cardAberto && cardAberto.focus) {
+        cardAberto.focus();
+      }
+      cardAberto = null;
+    }
 
-    card.innerHTML = `
-        <img src="${profissao[2]}"
-             alt="Barbie ${profissao[0]}"
-             loading="lazy">
+    
+    function navegar(direcao) {
+      var proximo = (indiceAtual + direcao + profissoes.length) % profissoes.length;
+      atualizarModal(proximo);
+    }
 
-        <span class="numero">
-            Profissão ${index + 1}
-        </span>
+    
+    modalEl.querySelector(".modal-fechar").addEventListener("click", fecharModal);
 
-        <h2>${profissao[0]}</h2>
+    
+    modalEl.querySelector(".modal-overlay").addEventListener("click", function(e) {
+      if (e.target === this) fecharModal();
+    });
 
-        <p>${profissao[1]}</p>
-    `;
+    document.getElementById("btn-anterior").addEventListener("click", function() { navegar(-1); });
+    document.getElementById("btn-proxima").addEventListener("click", function() { navegar(1); });
 
-    container.appendChild(card);
+   
+    document.addEventListener("keydown", function(e) {
+      if (modalEl.hidden) return;
+      if (e.key === "Escape") {
+        fecharModal();
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        navegar(-1);
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        navegar(1);
+      }
+    });
 
-});
+   
+    buscaEl.addEventListener("input", function() {
+      termoBusca = this.value;
+      renderizarCards();
+    });
 
-</script>
+    
+    const descricoesDetalhadas = {
+      "Médica": "Como médica, a Barbie cuida da saúde das pessoas. Ela conversa com o paciente sobre o que ele está sentindo, faz exames, descobre o que está acontecendo e indica o tratamento. Também orienta sobre prevenção, como se alimentar bem, praticar atividades físicas e manter as vacinas em dia.",
+      "Professora": "Como professora, a Barbie ajuda crianças e jovens a ler, escrever, calcular e entender o mundo. Ela planeja as aulas, cria atividades, tira dúvidas e acompanha o progresso de cada aluno. Também incentiva o respeito, o trabalho em equipe e a curiosidade.",
+      "Engenheira Civil": "Como engenheira civil, a Barbie planeja e acompanha a construção de casas, prédios, pontes e estradas. Ela faz cálculos para que as estruturas sejam seguras, escolhe materiais, controla custos e prazos e orienta a equipe na obra.",
+      "Astronauta": "Como astronauta, a Barbie participa de missões no espaço. Ela faz experimentos científicos, cuida dos equipamentos da nave e pode realizar caminhadas espaciais. Antes de viajar, passa por um longo treinamento físico e técnico para viver quase sem sentir a gravidade.",
+      "Artista": "Como artista, a Barbie transforma ideias e sentimentos em obras, usando pintura, desenho, escultura ou arte digital. Ela pesquisa inspirações, testa materiais e técnicas e apresenta seus trabalhos em exposições para que outras pessoas possam apreciar e refletir.",
+      "Jornalista": "Como jornalista, a Barbie investiga acontecimentos e os explica para o público. Ela pesquisa, entrevista pessoas, confere se as informações são verdadeiras e produz notícias para jornais, rádio, televisão ou internet.",
+      "Policial": "Como policial, a Barbie trabalha pela segurança da comunidade. Ela faz patrulhamento, atende chamados, ajuda pessoas em situações de risco e registra ocorrências. Para isso, precisa de preparo físico, calma e conhecimento das leis.",
+      "Jogadora de Futebol": "Como jogadora de futebol, a Barbie treina passes, chutes, dribles e preparo físico. Ela estuda as táticas com a equipe, disputa campeonatos e cuida do descanso e da alimentação. Dentro de campo, o trabalho em equipe é essencial.",
+      "Veterinária": "Como veterinária, a Barbie cuida da saúde dos animais. Ela faz consultas, aplica vacinas, trata doenças, realiza cirurgias e orienta os tutores sobre alimentação e higiene. Pode trabalhar com animais de estimação, de fazenda ou silvestres.",
+      "Advogada": "Como advogada, a Barbie orienta e representa pessoas ou empresas em questões legais. Ela estuda cada caso, pesquisa as leis, prepara documentos, participa de audiências e busca acordos ou decisões que respeitem os direitos de quem ela defende.",
+      "Cientista": "Como cientista, a Barbie investiga como as coisas funcionam. Ela faz perguntas, levanta hipóteses, realiza experimentos, analisa os resultados e compartilha as descobertas, que podem ajudar a criar remédios, tecnologias e formas de proteger o ambiente.",
+      "Arquiteta": "Como arquiteta, a Barbie projeta casas, prédios e espaços públicos. Ela ouve o que o cliente precisa, desenha plantas, cria modelos em 3D e pensa em conforto, iluminação, ventilação, beleza e acessibilidade.",
+      "Bióloga Marinha": "Como bióloga marinha, a Barbie estuda os seres vivos do oceano. Ela pode mergulhar, coletar amostras, observar o comportamento dos animais e analisar dados em laboratório, ajudando a proteger recifes de corais e espécies ameaçadas.",
+      "Psicóloga": "Como psicóloga, a Barbie ajuda as pessoas a compreender emoções, pensamentos e comportamentos. Ela escuta com atenção, sem julgar, e usa métodos científicos para apoiar cada pessoa. Pode trabalhar em clínicas, escolas, hospitais e empresas.",
+      "Chef de Cozinha": "Como chef, a Barbie comanda a cozinha. Ela cria receitas, monta o cardápio, escolhe ingredientes, organiza a equipe e confere o sabor e a apresentação dos pratos, sempre cuidando da higiene.",
+      "Estilista": "Como estilista, a Barbie cria roupas e acessórios. Ela pesquisa tendências, desenha croquis, escolhe tecidos e cores, acompanha a produção das peças e apresenta suas coleções em desfiles.",
+      "Dentista": "Como dentista, a Barbie cuida da saúde da boca. Ela examina dentes e gengivas, faz limpezas, trata cáries e orienta sobre a escovação e o uso do fio dental, ajudando a prevenir problemas.",
+      "Programadora": "Como programadora, a Barbie escreve códigos para criar sites, aplicativos, jogos e sistemas. Ela entende o problema, planeja a solução, programa, testa, corrige erros e melhora o projeto, muitas vezes junto com uma equipe.",
+      "Fotógrafa": "Como fotógrafa, a Barbie registra pessoas, lugares e acontecimentos. Ela escolhe a luz, o ângulo e o enquadramento, opera a câmera e depois seleciona e edita as imagens para contar uma história.",
+      "Pilota de Avião": "Como pilota, a Barbie conduz aeronaves com segurança. Antes do voo, ela confere o clima, a rota, o combustível e os instrumentos. Durante a viagem, acompanha os sistemas e se comunica com o controle de tráfego aéreo."
+    };
+    profissoes.forEach(function(p) {
+      p.descricao = descricoesDetalhadas[p.nome] || p.descricao;
+    });
 
+    
+
+    
+    function lerFavoritas() {
+      try {
+        const dados = JSON.parse(localStorage.getItem(CHAVE));
+        return Array.isArray(dados) ? dados : [];
+      } catch (erro) {
+        return [];
+      }
+    }
+
+    let favoritas = lerFavoritas();
+
+   
+    function salvarFavoritas() {
+      try {
+        localStorage.setItem(CHAVE, JSON.stringify(favoritas));
+      } catch (erro) {
+        console.warn("Não foi possível salvar:", erro);
+      }
+    }
+
+    const btnFavorita = document.createElement("button");
+    btnFavorita.type = "button";
+    btnFavorita.className = "modal-btn";
+    document.querySelector(".modal-navegacao").before(btnFavorita);
+
+    function atualizarBotaoFavorita() {
+      const nome = document.getElementById("modal-titulo").textContent;
+      btnFavorita.textContent = favoritas.includes(nome) ? "♥️ Remover das favoritas" : "♡ Favoritar";
+    }
+
+    btnFavorita.addEventListener("click", function() {
+      const nome = document.getElementById("modal-titulo").textContent;
+      if (favoritas.includes(nome)) {
+        favoritas = favoritas.filter(function(f) { return f !== nome; });
+      } else {
+        favoritas.push(nome);
+      }
+      salvarFavoritas();
+      atualizarBotaoFavorita();
+    });
+
+    
+    new MutationObserver(atualizarBotaoFavorita)
+      .observe(document.getElementById("modal-titulo"), { childList: true });
+
+   
+    renderizarFiltros();
+    renderizarCards();
+  </script>
 </body>
 </html>
