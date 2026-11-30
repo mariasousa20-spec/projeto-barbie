@@ -563,6 +563,7 @@
         return [];
       }
     }
+    const CHAVE = "barbie_profissoes_favoritas";
 
     let favoritas = lerFavoritas();
 
